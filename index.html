@@ -127,12 +127,81 @@
         .btn-card {
             background-color: #000000;
             color: #FFFFFF;
-            text-decoration: none;
-            padding: 10px 20px;
+            border: none;
+            padding: 10px 24px;
             border-radius: 20px;
             font-size: 14px;
             font-weight: 600;
-            display: inline-block;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-card:hover {
+            background-color: #F40009;
+        }
+
+        /* Estilo da Janela Pop-up (Modal) */
+        .modal-fundo {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-caixa {
+            background-color: #FFFFFF;
+            padding: 35px;
+            border-radius: 16px;
+            max-width: 450px;
+            width: 100%;
+            text-align: left;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: aparecer 0.2s ease-out;
+        }
+
+        @keyframes aparecer {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-caixa h3 {
+            color: #F40009;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .modal-caixa p {
+            color: #333333;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .modal-lista {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0 25px 0;
+            font-size: 14px;
+        }
+
+        .btn-fechar {
+            background-color: #000000;
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
         }
 
         footer {
@@ -169,19 +238,63 @@
             <div class="card">
                 <h3>Coca-Cola Original</h3>
                 <p>O sabor inconfundível que acompanha suas melhores refeições e encontros desde 1886.</p>
-                <a href="#" class="btn-card">Ver detalhes</a>
+                <button class="btn-card" onclick="abrirDetalhes('original')">Ver detalhes</button>
             </div>
             <div class="card zero">
                 <h3>Coca-Cola Sem Açúcar</h3>
                 <p>Todo o sabor da Coca-Cola original, com zero calorias e zero açúcar para o seu dia a dia.</p>
-                <a href="#" class="btn-card">Ver detalhes</a>
+                <button class="btn-card" onclick="abrirDetalhes('zero')">Ver detalhes</button>
             </div>
         </div>
     </section>
 
+    <!-- Janela Pop-up (Modal) -->
+    <div class="modal-fundo" id="modalDetalhes" onclick="fecharFora(event)">
+        <div class="modal-caixa">
+            <h3 id="modalTitulo">Título do Produto</h3>
+            <p id="modalDescricao">Descrição detalhada aqui.</p>
+            <div class="modal-lista" id="modalInfo"></div>
+            <button class="btn-fechar" onclick="fecharModal()">Fechar</button>
+        </div>
+    </div>
+
     <footer>
         <p>Página conceitual desenvolvida por <span>[awrauu]</span> para fins de portfólio.</p>
     </footer>
+
+    <!-- Código JavaScript que faz os botões funcionarem -->
+    <script>
+        const produtos = {
+            original: {
+                titulo: "Coca-Cola Original",
+                descricao: "A receita clássica e refrescante criada em 1886, ideal para compartilhar em momentos especiais.",
+                info: "<strong>Embalagens:</strong> Lata 350ml, Garrafa 600ml, PET 2L<br><strong>Calorias:</strong> 85 kcal (por copo de 200ml)<br><strong>Destaque:</strong> Sabor clássico inconfundível"
+            },
+            zero: {
+                titulo: "Coca-Cola Sem Açúcar",
+                descricao: "Desenvolvida para entregar o máximo sabor de Coca-Cola com zero adição de açúcares e zero calorias.",
+                info: "<strong>Embalagens:</strong> Lata 350ml, Garrafa 600ml, PET 2L<br><strong>Calorias:</strong> 0 kcal<br><strong>Destaque:</strong> Zero açúcar e zero calorias"
+            }
+        };
+
+        function abrirDetalhes(tipo) {
+            const item = produtos[tipo];
+            document.getElementById("modalTitulo").innerText = item.titulo;
+            document.getElementById("modalDescricao").innerText = item.descricao;
+            document.getElementById("modalInfo").innerHTML = item.info;
+            document.getElementById("modalDetalhes").style.display = "flex";
+        }
+
+        function fecharModal() {
+            document.getElementById("modalDetalhes").style.display = "none";
+        }
+
+        function fecharFora(event) {
+            if (event.target.id === "modalDetalhes") {
+                fecharModal();
+            }
+        }
+    </script>
 
 </body>
 </html>
