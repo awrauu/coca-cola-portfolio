@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coca-Cola | Sinta o Sabor - Projeto Conceitual</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #111111;
+        }
+
+        header {
+            background-color: #F40009;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #FFFFFF;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            font-style: italic;
+        }
+
+        .tag-portfolio {
+            background-color: #000000;
+            color: #FFFFFF;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #F40009 0%, #9e0006 100%);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            opacity: 0.9;
+        }
+
+        .btn-principal {
+            background-color: #FFFFFF;
+            color: #F40009;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 16px;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .btn-principal:hover {
+            transform: scale(1.05);
+        }
+
+        .produtos {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .produtos h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #000000;
+        }
+
+        .grid-cards {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            padding: 30px;
+            width: 300px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border-top: 6px solid #F40009;
+        }
+
+        .card.zero {
+            border-top: 6px solid #000000;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #555555;
+            margin-bottom: 20px;
+        }
+
+        .btn-card {
+            background-color: #000000;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        footer {
+            background-color: #000000;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #F40009;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Coca-Cola</div>
+        <div class="tag-portfolio">Projeto Conceitual • Portfólio</div>
+    </header>
+
+    <section class="hero">
+        <h1>Abra a Felicidade em Cada Gole</h1>
+        <p>Uma experiência refrescante criada para conectar momentos especiais. Descubra a linha clássica e sem açúcar.</p>
+        <a href="#produtos" class="btn-principal">Conhecer Sabores</a>
+    </section>
+
+    <section class="produtos" id="produtos">
+        <h2>Escolha o seu momento</h2>
+        <div class="grid-cards">
+            <div class="card">
+                <h3>Coca-Cola Original</h3>
+                <p>O sabor inconfundível que acompanha suas melhores refeições e encontros desde 1886.</p>
+                <a href="#" class="btn-card">Ver detalhes</a>
+            </div>
+            <div class="card zero">
+                <h3>Coca-Cola Sem Açúcar</h3>
+                <p>Todo o sabor da Coca-Cola original, com zero calorias e zero açúcar para o seu dia a dia.</p>
+                <a href="#" class="btn-card">Ver detalhes</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Página conceitual desenvolvida por <span>[awrauu]</span> para fins de portfólio.</p>
+    </footer>
+
+</body>
+</html>
