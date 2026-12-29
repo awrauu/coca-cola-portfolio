@@ -6,6 +6,11 @@
     <title>Coca-Cola | Sinta o Sabor - Projeto Conceitual</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
+        /* Transição suave ao navegar entre seções */
+        html {
+            scroll-behavior: smooth;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -14,8 +19,27 @@
         }
 
         body {
-            background-color: #f8f9fa;
+            background-color: #f4f5f7;
             color: #111111;
+            overflow-x: hidden;
+        }
+
+        /* Animação de entrada da página */
+        @keyframes surgirSuave {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animação de flutuação das latas */
+        @keyframes flutuar {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
         }
 
         header {
@@ -25,7 +49,10 @@
             justify-content: space-between;
             align-items: center;
             color: #FFFFFF;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .logo {
@@ -38,21 +65,22 @@
         .tag-portfolio {
             background-color: #000000;
             color: #FFFFFF;
-            padding: 5px 12px;
+            padding: 6px 14px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: 600;
         }
 
         .hero {
-            background: linear-gradient(135deg, #F40009 0%, #9e0006 100%);
+            background: linear-gradient(135deg, #F40009 0%, #8f0005 100%);
             color: #FFFFFF;
             text-align: center;
-            padding: 80px 20px;
+            padding: 90px 20px;
+            animation: surgirSuave 0.8s ease-out;
         }
 
         .hero h1 {
-            font-size: 42px;
+            font-size: 44px;
             font-weight: 800;
             margin-bottom: 15px;
         }
@@ -60,57 +88,85 @@
         .hero p {
             font-size: 18px;
             max-width: 600px;
-            margin: 0 auto 30px auto;
-            opacity: 0.9;
+            margin: 0 auto 35px auto;
+            opacity: 0.92;
         }
 
         .btn-principal {
             background-color: #FFFFFF;
             color: #F40009;
             text-decoration: none;
-            padding: 15px 35px;
+            padding: 15px 38px;
             border-radius: 30px;
             font-weight: 800;
             font-size: 16px;
             display: inline-block;
-            transition: transform 0.2s;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .btn-principal:hover {
-            transform: scale(1.05);
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
         }
 
         .produtos {
             max-width: 1000px;
-            margin: 60px auto;
+            margin: 70px auto;
             padding: 0 20px;
             text-align: center;
+            animation: surgirSuave 1s ease-out;
         }
 
         .produtos h2 {
             font-size: 32px;
-            margin-bottom: 40px;
+            margin-bottom: 45px;
             color: #000000;
         }
 
         .grid-cards {
             display: flex;
-            gap: 20px;
+            gap: 30px;
             justify-content: center;
             flex-wrap: wrap;
         }
 
         .card {
             background-color: #FFFFFF;
-            border-radius: 16px;
-            padding: 30px;
-            width: 300px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border-radius: 20px;
+            padding: 35px 30px;
+            width: 320px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
             border-top: 6px solid #F40009;
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 18px 35px rgba(244, 0, 9, 0.15);
         }
 
         .card.zero {
             border-top: 6px solid #000000;
+        }
+
+        .card.zero:hover {
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.18);
+        }
+
+        /* Container da imagem da lata */
+        .lata-box {
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            animation: flutuar 3.5s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .lata-box {
+            transform: scale(1.1) rotate(-4deg);
         }
 
         .card h3 {
@@ -121,61 +177,78 @@
         .card p {
             font-size: 14px;
             color: #555555;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            line-height: 1.5;
         }
 
         .btn-card {
             background-color: #000000;
             color: #FFFFFF;
             border: none;
-            padding: 10px 24px;
-            border-radius: 20px;
+            padding: 12px 28px;
+            border-radius: 25px;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.2s;
+            transition: background-color 0.25s ease, transform 0.2s ease;
         }
 
         .btn-card:hover {
             background-color: #F40009;
+            transform: scale(1.05);
         }
 
-        /* Estilo da Janela Pop-up (Modal) */
+        /* Janela Pop-up (Modal) com transição */
         .modal-fundo {
-            display: none;
+            display: flex;
+            visibility: hidden;
+            opacity: 0;
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
             justify-content: center;
             align-items: center;
             z-index: 1000;
             padding: 20px;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-fundo.ativo {
+            visibility: visible;
+            opacity: 1;
         }
 
         .modal-caixa {
             background-color: #FFFFFF;
             padding: 35px;
-            border-radius: 16px;
+            border-radius: 20px;
             max-width: 450px;
             width: 100%;
-            text-align: left;
+            text-align: center;
             position: relative;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            animation: aparecer 0.2s ease-out;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+            transform: scale(0.85) translateY(20px);
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        @keyframes aparecer {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+        .modal-fundo.ativo .modal-caixa {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-lata {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
         }
 
         .modal-caixa h3 {
             color: #F40009;
             font-size: 24px;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         .modal-caixa p {
@@ -188,28 +261,35 @@
         .modal-lista {
             background-color: #f8f9fa;
             padding: 15px;
-            border-radius: 10px;
+            border-radius: 12px;
             margin: 15px 0 25px 0;
             font-size: 14px;
+            text-align: left;
+            border-left: 4px solid #F40009;
         }
 
         .btn-fechar {
             background-color: #000000;
             color: #FFFFFF;
             border: none;
-            padding: 10px 25px;
-            border-radius: 20px;
+            padding: 12px 25px;
+            border-radius: 25px;
             font-weight: 600;
             cursor: pointer;
             width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .btn-fechar:hover {
+            background-color: #F40009;
         }
 
         footer {
             background-color: #000000;
             color: #FFFFFF;
             text-align: center;
-            padding: 30px 20px;
-            margin-top: 60px;
+            padding: 35px 20px;
+            margin-top: 80px;
             font-size: 14px;
         }
 
@@ -235,66 +315,22 @@
     <section class="produtos" id="produtos">
         <h2>Escolha o seu momento</h2>
         <div class="grid-cards">
+            
+            <!-- Card Coca-Cola Original -->
             <div class="card">
+                <div class="lata-box" id="svg-original">
+                    <svg width="85" height="145" viewBox="0 0 90 155" fill="none" xmlns="http://w3.org">
+                        <rect x="15" y="4" width="60" height="8" rx="4" fill="#D1D5DB"/>
+                        <path d="M12 18C12 13 18 10 22 10H68C72 10 78 13 78 18V137C78 142 72 145 68 145H22C18 145 12 142 12 137V18Z" fill="#F40009"/>
+                        <path d="M12 22C35 15 55 30 78 20V32C55 42 35 27 12 34V22Z" fill="#FFFFFF" fill-opacity="0.9"/>
+                        <rect x="20" y="10" width="8" height="135" fill="#FFFFFF" fill-opacity="0.18"/>
+                        <rect x="16" y="145" width="58" height="6" rx="3" fill="#9CA3AF"/>
+                        <text x="45" y="85" fill="#FFFFFF" font-family="Poppins, sans-serif" font-weight="800" font-style="italic" font-size="14" text-anchor="middle">Coca-Cola</text>
+                        <text x="45" y="102" fill="#FFFFFF" font-family="Poppins, sans-serif" font-weight="600" font-size="8" text-anchor="middle" letter-spacing="1">ORIGINAL</text>
+                    </svg>
+                </div>
                 <h3>Coca-Cola Original</h3>
                 <p>O sabor inconfundível que acompanha suas melhores refeições e encontros desde 1886.</p>
                 <button class="btn-card" onclick="abrirDetalhes('original')">Ver detalhes</button>
             </div>
-            <div class="card zero">
-                <h3>Coca-Cola Sem Açúcar</h3>
-                <p>Todo o sabor da Coca-Cola original, com zero calorias e zero açúcar para o seu dia a dia.</p>
-                <button class="btn-card" onclick="abrirDetalhes('zero')">Ver detalhes</button>
-            </div>
-        </div>
-    </section>
 
-    <!-- Janela Pop-up (Modal) -->
-    <div class="modal-fundo" id="modalDetalhes" onclick="fecharFora(event)">
-        <div class="modal-caixa">
-            <h3 id="modalTitulo">Título do Produto</h3>
-            <p id="modalDescricao">Descrição detalhada aqui.</p>
-            <div class="modal-lista" id="modalInfo"></div>
-            <button class="btn-fechar" onclick="fecharModal()">Fechar</button>
-        </div>
-    </div>
-
-    <footer>
-        <p>Página conceitual desenvolvida por <span>[awrauu]</span> para fins de portfólio.</p>
-    </footer>
-
-    <!-- Código JavaScript que faz os botões funcionarem -->
-    <script>
-        const produtos = {
-            original: {
-                titulo: "Coca-Cola Original",
-                descricao: "A receita clássica e refrescante criada em 1886, ideal para compartilhar em momentos especiais.",
-                info: "<strong>Embalagens:</strong> Lata 350ml, Garrafa 600ml, PET 2L<br><strong>Calorias:</strong> 85 kcal (por copo de 200ml)<br><strong>Destaque:</strong> Sabor clássico inconfundível"
-            },
-            zero: {
-                titulo: "Coca-Cola Sem Açúcar",
-                descricao: "Desenvolvida para entregar o máximo sabor de Coca-Cola com zero adição de açúcares e zero calorias.",
-                info: "<strong>Embalagens:</strong> Lata 350ml, Garrafa 600ml, PET 2L<br><strong>Calorias:</strong> 0 kcal<br><strong>Destaque:</strong> Zero açúcar e zero calorias"
-            }
-        };
-
-        function abrirDetalhes(tipo) {
-            const item = produtos[tipo];
-            document.getElementById("modalTitulo").innerText = item.titulo;
-            document.getElementById("modalDescricao").innerText = item.descricao;
-            document.getElementById("modalInfo").innerHTML = item.info;
-            document.getElementById("modalDetalhes").style.display = "flex";
-        }
-
-        function fecharModal() {
-            document.getElementById("modalDetalhes").style.display = "none";
-        }
-
-        function fecharFora(event) {
-            if (event.target.id === "modalDetalhes") {
-                fecharModal();
-            }
-        }
-    </script>
-
-</body>
-</html>
